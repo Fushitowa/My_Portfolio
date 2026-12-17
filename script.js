@@ -7,6 +7,12 @@ if (year) {
 }
 
 if (menuToggle && navLinks) {
+  const closeMenu = () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    navLinks.classList.remove("is-open");
+  };
+
   menuToggle.addEventListener("click", () => {
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -16,9 +22,20 @@ if (menuToggle && navLinks) {
 
   navLinks.addEventListener("click", (event) => {
     if (event.target instanceof Element && event.target.closest("a")) {
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation");
-      navLinks.classList.remove("is-open");
+      closeMenu();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (event.target instanceof Node && !navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+      closeMenu();
     }
   });
 }
@@ -27,7 +44,9 @@ const revealItems = document.querySelectorAll(
   ".hero-copy, .hero-visual, .project-card, .about-copy, .about-heading",
 );
 
-if ("IntersectionObserver" in window) {
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+  revealItems.forEach((item) => item.classList.add("is-visible"));
+} else {
   const revealObserver = new IntersectionObserver(
     (entries, observer) => {
       entries.forEach((entry) => {
@@ -39,8 +58,5 @@ if ("IntersectionObserver" in window) {
     },
     { threshold: 0.12 },
   );
-
   revealItems.forEach((item) => revealObserver.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add("is-visible"));
 }
