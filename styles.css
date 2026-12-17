@@ -76,6 +76,13 @@ h1, h2, h3, p { margin-top: 0; }
 .section-aside { margin: 0 2px 6px 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 25px; }
 .project-card { min-width: 0; }
+.project-amaya { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, .75fr); overflow: hidden; border: 1px solid #dde3da; background: #f9faf7; }
+.project-amaya .project-art { min-height: 455px; }
+.project-amaya .project-info { display: flex; flex-direction: column; justify-content: center; padding: 46px 42px; }
+.project-amaya .project-meta { color: #718077; }
+.project-amaya .project-info h3 { margin-top: 18px; font-size: clamp(26px, 3vw, 35px); letter-spacing: -1.3px; }
+.project-amaya .project-info > p { max-width: 520px; margin: 7px 0 22px; font-size: 13px; line-height: 1.82; }
+.project-amaya .pos-window { width: 82%; }
 .project-art { position: relative; display: grid; min-height: 300px; overflow: hidden; place-items: center; isolation: isolate; }
 .art-label { position: absolute; z-index: 2; top: 18px; left: 20px; color: rgb(31 47 39 / 57%); font: 9px var(--mono); letter-spacing: .8px; }
 .art-amaya { background: #e4ece3; }
@@ -135,6 +142,11 @@ h1, h2, h3, p { margin-top: 0; }
 .project-info > p { max-width: 480px; margin-bottom: 14px; color: var(--muted); font-size: 12px; line-height: 1.75; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .tag-list li { padding: 6px 9px; border: 1px solid #e4e8e1; border-radius: 2px; color: #657168; font: 9px var(--mono); }
+.project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+.project-link { display: inline-flex; min-height: 38px; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #dce3da; border-radius: 3px; background: #fff; color: #4c5d53; font-size: 10px; font-weight: 700; transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.project-link:hover { border-color: #bccabf; background: #f2f5ef; transform: translateY(-1px); }
+.project-link-primary { border-color: var(--ink); background: var(--ink); color: #fff; }
+.project-link-primary:hover { border-color: #30453b; background: #30453b; }
 .work-footnote { margin: 40px 0 0; color: var(--muted); font-size: 11px; }
 .work-footnote a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; text-decoration: underline; }
 
@@ -187,6 +199,9 @@ h1, h2, h3, p { margin-top: 0; }
   .hero-visual { width: 95%; }
   .floating-tag { padding: 10px 11px; font-size: 10px; }
   .project-art { min-height: 250px; }
+  .project-amaya { grid-template-columns: 1fr 1fr; }
+  .project-amaya .project-art { min-height: 390px; }
+  .project-amaya .project-info { padding: 34px 28px; }
   .about-grid { gap: 55px; }
   .about-stamp { right: 10px; }
 }
@@ -217,6 +232,12 @@ h1, h2, h3, p { margin-top: 0; }
   .section-heading h2, .about-heading h2 { font-size: 42px; }
   .section-aside br { display: none; }
   .project-list { grid-template-columns: 1fr; gap: 38px; }
+  .project-amaya { grid-column: auto; display: block; }
+  .project-amaya .project-art { min-height: clamp(260px, 68vw, 330px); }
+  .project-amaya .project-info { padding: 26px 22px 30px; }
+  .project-amaya .project-info h3 { font-size: 28px; }
+  .project-amaya .project-info > p { font-size: 12px; }
+  .project-amaya .pos-window { width: 82%; }
   .project-art { min-height: clamp(230px, 64vw, 300px); }
   .project-info { padding-top: 15px; }
   .project-meta { font-size: 8px; }
