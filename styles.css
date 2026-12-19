@@ -96,6 +96,11 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
 .section-heading > p { max-width: 350px; color: var(--muted); font-size: 15px; line-height: 1.7; }
 .project { overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .featured { display: grid; grid-template-columns: minmax(0, 1.17fr) minmax(0, .83fr); }
+.arisa-featured { margin-bottom: 22px; }
+.arisa-art { position: relative; isolation: isolate; display: grid; min-height: 360px; place-items: center; overflow: hidden; padding: 30px 24px 48px; background: radial-gradient(ellipse at 50% 45%, #352551, #17223c 58%, #12233c); }
+.arisa-art-grid { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgb(155 173 230 / 9%) 1px, transparent 1px), linear-gradient(90deg, rgb(155 173 230 / 9%) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse, #000, transparent 78%); }
+.arisa-art img { display: block; width: min(58%, 270px); height: auto; border: 1px solid #65528a; border-radius: 16px; box-shadow: 0 20px 48px rgb(0 0 0 / 35%), 0 0 34px rgb(137 85 225 / 18%); }
+.arisa-art-label { position: absolute; bottom: 16px; color: #b6b7d8; font: 10px var(--mono); letter-spacing: .08em; }
 .featured-image { display: grid; place-items: center; min-height: 360px; padding: 30px; overflow: hidden; background: radial-gradient(ellipse at 40% 35%, #263f62, #12233c 65%); }
 .browser-frame { width: 100%; overflow: hidden; border: 1px solid #49617d; border-radius: 9px; background: #16243a; box-shadow: 0 20px 45px rgb(0 0 0 / 32%); transition: transform .3s ease; }
 .featured-image:hover .browser-frame { transform: translateY(-4px); }
@@ -178,6 +183,7 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
   .hero h1 { font-size: clamp(43px, 5.9vw, 60px); }
   .nav-links { gap: 22px; }
   .featured-image { min-height: 300px; padding: 19px; }
+  .arisa-art { min-height: 300px; }
   .featured-copy { padding: 24px; }
   .section { padding: 72px 0; }
   .service-card { padding: 20px; }
@@ -217,6 +223,8 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
   .section-heading > p { max-width: 480px; }
   .featured, .project-grid, .service-grid, .about-grid { grid-template-columns: 1fr; }
   .featured-image { min-height: 210px; padding: 18px; }
+  .arisa-art { min-height: 235px; padding: 20px 18px 38px; }
+  .arisa-art img { width: min(55%, 190px); }
   .featured-copy, .tile-copy { padding: 23px; }
   .project-grid { gap: 16px; margin-top: 16px; }
   .tile-art { min-height: 190px; }
