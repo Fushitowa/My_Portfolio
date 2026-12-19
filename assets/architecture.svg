@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 510" fill="none">
+  <defs>
+    <linearGradient id="surface" x1="110" y1="60" x2="465" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#244d86" stop-opacity=".88"/>
+      <stop offset=".48" stop-color="#173763" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#0b1d3a" stop-opacity=".94"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="110" y1="150" x2="490" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3977cf"/>
+      <stop offset=".5" stop-color="#78baff"/>
+      <stop offset="1" stop-color="#2657a2"/>
+    </linearGradient>
+    <linearGradient id="side" x1="110" y1="150" x2="490" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#122b50"/>
+      <stop offset=".5" stop-color="#245696"/>
+      <stop offset="1" stop-color="#10284d"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#267bff" stop-opacity=".27"/>
+      <stop offset="1" stop-color="#267bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="mesh" width="19" height="19" patternUnits="userSpaceOnUse">
+      <path d="M19 0H0v19" stroke="#8ac2ff" stroke-opacity=".25" stroke-width="1"/>
+    </pattern>
+    <g id="slab">
+      <path d="M110 150 300 245 490 150v12L300 257 110 162Z" fill="url(#side)" stroke="url(#edge)" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M300 245v12" stroke="#75b9ff" stroke-width="1.2"/>
+      <path d="m300 55 190 95-190 95-190-95Z" fill="url(#surface)" stroke="url(#edge)" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="m300 66 168 84-168 84-168-84Z" stroke="#68a6f0" stroke-opacity=".45"/>
+      <g transform="matrix(1 .5 -1 .5 300 55)">
+        <rect x="10" y="10" width="170" height="170" fill="url(#mesh)"/>
+      </g>
+      <circle cx="110" cy="150" r="2.5" fill="#a4d5ff"/>
+      <circle cx="300" cy="245" r="2.5" fill="#a4d5ff"/>
+      <circle cx="490" cy="150" r="2.5" fill="#a4d5ff"/>
+    </g>
+  </defs>
+  <ellipse cx="300" cy="409" rx="253" ry="89" fill="url(#halo)"/>
+  <g stroke="#4678b4" stroke-opacity=".42" stroke-dasharray="3 6">
+    <path d="M110 150v208m380-208v208M300 55v208m0-18v208"/>
+    <path d="m65 365 235 118 235-118M65 365l235-118 235 118"/>
+  </g>
+  <use href="#slab" y="208"/>
+  <use href="#slab" y="156"/>
+  <use href="#slab" y="104"/>
+  <use href="#slab" y="52"/>
+  <use href="#slab"/>
+  <g transform="matrix(1 .5 -1 .5 300 55)">
+    <rect x="49" y="49" width="92" height="92" rx="8" fill="#173d72" stroke="#75baff" stroke-width="1.5"/>
+    <path d="m78 77-13 18 13 18m34-36 13 18-13 18m-11-42-12 48" stroke="#b9deff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#79baff">
+    <circle cx="65" cy="365" r="2"/><circle cx="535" cy="365" r="2"/>
+    <circle cx="300" cy="483" r="2"/><circle cx="300" cy="55" r="2.5"/>
+  </g>
+</svg>
