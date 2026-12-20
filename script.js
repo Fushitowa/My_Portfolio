@@ -6,6 +6,15 @@ const year = document.querySelector("#year");
 
 if (year) year.textContent = new Date().getFullYear();
 
+const profileCard = document.querySelector(".profile-card");
+const profileMotion = document.querySelector(".profile-motion");
+if (profileCard && profileMotion) {
+  profileMotion.addEventListener("click", () => {
+    const paused = profileCard.classList.toggle("motion-paused");
+    profileMotion.querySelector(".motion-label").textContent = paused ? "Resume motion" : "Pause motion";
+  });
+}
+
 if (menuToggle && navLinks) {
   const setMenu = (open) => {
     menuToggle.setAttribute("aria-expanded", String(open));
