@@ -19,6 +19,10 @@
       <symbol id="icon-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.1m3 0h.1"/></symbol>
       <symbol id="icon-api" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="m7 11 10-5m-10 7 10 5"/></symbol>
       <symbol id="icon-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3h3l1.5 5-2.5 2a15 15 0 0 0 5 5l2-2.5 5 1.5v3c0 2-1.5 4-4 4C10 20 4 14 3 7c0-2.5 2-4 4-4Z"/></symbol>
+      <symbol id="icon-education" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v5c3 3 9 3 12 0v-5m4-2v6"/></symbol>
     </svg>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="intro" aria-hidden="true"><span class="intro-layers"><i></i><i></i><i></i></span><span class="intro-mark">KC<span>.</span></span><span class="intro-line"></span></div>
@@ -54,7 +58,9 @@
               <span class="profile-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
               <b>PORTFOLIO ID</b><span class="profile-edition">PROFILE / 01</span>
             </div>
-            <div class="portrait-stage">
+            <div class="profile-flip-scene">
+              <div class="profile-flipper">
+            <div class="portrait-stage profile-front">
               <div class="portrait-frame">
                 <img src="assets/kent-carbonell-portrait.webp" alt="Portrait of Kent Carbonell" width="900" height="1200" fetchpriority="high" />
                 <div class="portrait-loader" aria-hidden="true" hidden>
@@ -82,6 +88,46 @@
                 </svg>
                 <span class="profile-monogram">KC<span>.</span></span>
                 <span class="profile-specialty">WEB / FULL-STACK</span>
+              </div>
+              <button class="profile-flip-trigger" type="button" aria-label="Flip ID card to view contact details" aria-controls="profile-details">
+                <span class="flip-hint" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg> Flip ID to view details</span>
+              </button>
+            </div>
+              <div class="profile-back" id="profile-details">
+                <div class="contact-engraving" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="53" stroke-dasharray="1 3"/>
+                    <circle cx="60" cy="60" r="46"/>
+                    <g>
+                      <ellipse cx="60" cy="60" rx="41" ry="19"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(15 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(30 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(45 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(60 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(75 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(90 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(105 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(120 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(135 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(150 60 60)"/>
+                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(165 60 60)"/>
+                    </g>
+                  </svg>
+                  <span>KC</span>
+                </div>
+                <div class="back-heading"><span class="back-kicker"><i></i> PORTFOLIO / CONTACT</span><strong>Kent Carbonell</strong><span class="back-role">Software Developer</span></div>
+                <dl class="profile-details-list">
+                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>Email</dt><dd><a href="mailto:fushitowa@gmail.com">fushitowa@gmail.com</a></dd></div>
+                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Location</dt><dd>Valencia, Maramag, Bukidnon</dd></div>
+                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-education"/></svg>Education</dt><dd>ACLC College of Bukidnon - 3rd year</dd></div>
+                  <div><dt><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Phone</dt><dd><a href="tel:09751718649">09751718649</a></dd></div>
+                  <div><dt><img src="assets/skills/github.svg" alt="" />GitHub</dt><dd><a href="https://github.com/fushitowa" target="_blank" rel="noreferrer">fushitowa <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a></dd></div>
+                </dl>
+                <div class="back-footer">
+                  <button class="profile-flip-return" type="button">Show photo <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></button>
+                  <span aria-hidden="true">KC / 01</span>
+                </div>
+              </div>
               </div>
             </div>
             <figcaption class="profile-caption">

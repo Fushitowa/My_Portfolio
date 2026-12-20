@@ -9,6 +9,35 @@ if (year) year.textContent = new Date().getFullYear();
 const profileCard = document.querySelector(".profile-card");
 const profileMotion = document.querySelector(".profile-motion");
 
+if (profileCard) {
+  const front = profileCard.querySelector(".profile-front");
+  const back = profileCard.querySelector(".profile-back");
+  const flip = profileCard.querySelector(".profile-flip-trigger");
+  const returnToPhoto = profileCard.querySelector(".profile-flip-return");
+
+  if (front && back && flip && returnToPhoto) {
+    let turnTimer;
+    const setFlipped = (flipped, moveFocus = true) => {
+      if (moveFocus) {
+        window.clearTimeout(turnTimer);
+        profileCard.classList.add("is-turning");
+        turnTimer = window.setTimeout(() => profileCard.classList.remove("is-turning"), 950);
+      }
+      profileCard.classList.toggle("is-flipped", flipped);
+      front.inert = flipped;
+      back.inert = !flipped;
+      front.setAttribute("aria-hidden", String(flipped));
+      back.setAttribute("aria-hidden", String(!flipped));
+      if (moveFocus) (flipped ? returnToPhoto : flip).focus({ preventScroll: true });
+    };
+
+    flip.addEventListener("click", () => setFlipped(true));
+    returnToPhoto.addEventListener("click", () => setFlipped(false));
+    setFlipped(false, false);
+    profileCard.classList.add("flip-ready");
+  }
+}
+
 async function initializePortrait() {
   const frame = profileCard?.querySelector(".portrait-frame");
   const image = frame?.querySelector("img");
