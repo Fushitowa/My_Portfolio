@@ -229,7 +229,7 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
 .skill-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .skill-list li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid #304563; border-radius: 6px; background: #182a43; color: #c5d9f2; font-size: 13px; line-height: 1.35; }
 .skill-logo { width: 22px; height: 22px; object-fit: contain; flex: none; }
-.skill-logo-express { filter: brightness(0) invert(1); }
+.skill-logo-express, .skill-logo-monochrome { filter: brightness(0) invert(1); }
 .skill-card:nth-child(2), .skill-card:nth-child(5) { --skill-delay: .08s; }
 .skill-card:nth-child(3), .skill-card:nth-child(6) { --skill-delay: .16s; }
 .skill-card.is-visible::before { animation: skill-line .8s var(--skill-delay, 0s) ease-out both; }
