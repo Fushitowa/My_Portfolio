@@ -101,7 +101,7 @@ if (menuToggle && navLinks) {
     }
   });
 
-  window.matchMedia("(min-width: 701px)").addEventListener("change", (event) => {
+  window.matchMedia("(min-width: 821px)").addEventListener("change", (event) => {
     if (event.matches) setMenu(false);
   });
 }
