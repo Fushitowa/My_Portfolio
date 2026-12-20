@@ -85,6 +85,30 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .portrait-frame { position: relative; width: 100%; max-width: 220px; padding: 5px; border: 1px solid #4c709b; border-radius: 13px; background: #12253e; box-shadow: 0 14px 35px rgb(0 0 0 / 32%), 0 0 30px rgb(62 129 218 / 17%); }
 .portrait-frame::after { position: absolute; inset: -5px; border: 1px solid rgb(117 180 255 / 24%); border-radius: 17px; content: ""; pointer-events: none; }
 .portrait-frame img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.portrait-loader { position: absolute; z-index: 1; inset: 5px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background-color: #0a192c; background-image: linear-gradient(rgb(117 180 255 / 8%) 1px, transparent 1px), linear-gradient(90deg, rgb(117 180 255 / 8%) 1px, transparent 1px); background-size: 16px 16px; }
+.portrait-loader[hidden] { display: none; }
+.loader-window { width: calc(100% - 14px); padding: 9px 7px; border: 1px solid #35547b; border-radius: 7px; background: #101f34; font: 500 clamp(8px, .85vw, 11px)/1.6 var(--mono); }
+.loader-heading { display: flex; align-items: center; gap: 5px; padding-bottom: 6px; border-bottom: 1px solid #294361; color: #a9cfff; font-size: .9em; letter-spacing: .04em; white-space: nowrap; }
+.loader-dot { width: 5px; height: 5px; flex: 0 0 auto; border-radius: 50%; background: #83baff; box-shadow: 0 0 8px #579aff; }
+.loader-code { display: grid; gap: 3px; margin: 9px 0; color: #c6dfff; }
+.loader-code > span { display: block; overflow: hidden; white-space: nowrap; animation: code-line .4s steps(14, end) both; }
+.loader-code > span:nth-child(1) { animation-delay: .15s; }
+.loader-code > span:nth-child(2) { animation-delay: .6s; }
+.loader-code > span:nth-child(3) { animation-delay: 1.05s; }
+.loader-code i { color: #6f91b9; font-style: normal; }
+@keyframes code-line { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.loader-progress { height: 3px; overflow: hidden; border-radius: 3px; background: #253d5c; }
+.loader-progress i { display: block; width: 100%; height: 100%; border-radius: inherit; background: #83baff; transform-origin: left; animation: boot-progress 2.15s ease-out both; }
+@keyframes boot-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.portrait-revealed .portrait-loader { pointer-events: none; animation: loader-exit .45s ease both; }
+@keyframes loader-exit { from { opacity: 1; } to { opacity: 0; } }
+.portrait-scan { position: absolute; z-index: 2; inset: 5px; overflow: hidden; border-radius: 8px; pointer-events: none; }
+.portrait-revealed .portrait-scan::after { position: absolute; inset: 0; content: ""; background: linear-gradient(transparent 46%, rgb(117 180 255 / 30%) 49%, #83baff 50%, transparent 52%); animation: portrait-scan .65s .4s ease-out both; }
+@keyframes portrait-scan { from { transform: translateY(-100%); opacity: 0; } 20% { opacity: .7; } to { transform: translateY(100%); opacity: 0; } }
+.portrait-fallback { display: none; }
+.portrait-failed img { visibility: hidden; }
+.portrait-failed .portrait-fallback { position: absolute; inset: 5px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: #14243a; color: var(--blue); font-size: 38px; font-weight: 700; }
+.portrait-fallback span { display: inline; }
 .profile-art { position: relative; display: grid; justify-items: center; gap: 9px; min-width: 0; color: #8ebfff; }
 .profile-orbits { display: block; width: min(100%, 180px); overflow: visible; stroke: #4774a9; stroke-width: 1; }
 .orbit-motion { transform-origin: 90px 90px; animation: orbit-profile 28s linear infinite; }
@@ -104,6 +128,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .profile-caption .motion-symbol { display: block; width: 9px; height: 12px; margin: 0; border-inline: 2px solid currentColor; color: var(--blue); }
 .motion-paused .motion-symbol { width: 0; height: 0; border: 5px solid transparent; border-left: 8px solid var(--blue); border-right: 0; }
 .motion-paused .profile-trace, .motion-paused .orbit-motion, .motion-paused .profile-bars i { animation-play-state: paused; }
+.motion-paused .loader-code > span, .motion-paused .loader-progress i { animation-play-state: paused; }
+.motion-paused .portrait-scan { display: none; }
 .profile-bars { display: flex; align-items: center; gap: 3px; height: 30px; }
 .profile-bars i { width: 3px; height: 10px; border-radius: 3px; background: #75b4ff; transform-origin: center; animation: profile-bars 2.8s ease-in-out infinite alternate; }
 .profile-bars i:nth-child(2), .profile-bars i:nth-child(4) { height: 20px; animation-delay: -.8s; }

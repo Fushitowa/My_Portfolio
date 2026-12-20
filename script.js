@@ -8,6 +8,64 @@ if (year) year.textContent = new Date().getFullYear();
 
 const profileCard = document.querySelector(".profile-card");
 const profileMotion = document.querySelector(".profile-motion");
+
+async function initializePortrait() {
+  const frame = profileCard?.querySelector(".portrait-frame");
+  const image = frame?.querySelector("img");
+  const loader = frame?.querySelector(".portrait-loader");
+  if (!frame || !image || !loader) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reducedMotion) {
+    frame.classList.add("portrait-pending");
+    loader.hidden = false;
+  }
+
+  const loadImage = async () => {
+    if (!image.complete) {
+      await new Promise((resolve) => {
+        image.addEventListener("load", resolve, { once: true });
+        image.addEventListener("error", resolve, { once: true });
+      });
+    }
+    return image.naturalWidth > 0;
+  };
+
+  const wait = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
+  let timeout;
+  const deadline = new Promise((resolve) => {
+    timeout = window.setTimeout(() => resolve(image.naturalWidth > 0), 6500);
+  });
+  const [loaded] = await Promise.all([
+    Promise.race([loadImage(), deadline]),
+    reducedMotion ? Promise.resolve() : wait(2300),
+  ]);
+  window.clearTimeout(timeout);
+
+  const reveal = () => {
+    frame.classList.remove("portrait-pending", "portrait-failed");
+    if (!reducedMotion && !profileCard.classList.contains("motion-paused")) {
+      frame.classList.add("portrait-revealed");
+      window.setTimeout(() => { loader.hidden = true; }, 500);
+    } else {
+      loader.hidden = true;
+    }
+  };
+
+  if (loaded) {
+    reveal();
+  } else {
+    frame.classList.remove("portrait-pending");
+    frame.classList.add("portrait-failed");
+    loader.hidden = true;
+    // A slow image can still appear if it finishes after the deadline.
+    if (image.naturalWidth > 0) reveal();
+    else if (!image.complete) image.addEventListener("load", reveal, { once: true });
+  }
+}
+
+initializePortrait();
+
 if (profileCard && profileMotion) {
   profileMotion.addEventListener("click", () => {
     const paused = profileCard.classList.toggle("motion-paused");

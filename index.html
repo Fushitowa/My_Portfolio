@@ -55,6 +55,19 @@
             <div class="portrait-stage">
               <div class="portrait-frame">
                 <img src="assets/kent-carbonell-portrait.webp" alt="Portrait of Kent Carbonell" width="900" height="1200" fetchpriority="high" />
+                <div class="portrait-loader" aria-hidden="true" hidden>
+                  <div class="loader-window">
+                    <div class="loader-heading"><span class="loader-dot"></span> PROFILE BOOT</div>
+                    <div class="loader-code">
+                      <span><i>01</i> init(profile)</span>
+                      <span><i>02</i> load(portrait)</span>
+                      <span><i>03</i> render(ID)</span>
+                    </div>
+                    <div class="loader-progress"><i></i></div>
+                  </div>
+                </div>
+                <span class="portrait-fallback" aria-hidden="true">KC<span>.</span></span>
+                <span class="portrait-scan" aria-hidden="true"></span>
               </div>
               <div class="profile-art" aria-hidden="true">
                 <svg class="profile-orbits" viewBox="0 0 180 180" fill="none">
