@@ -4,20 +4,22 @@ class PortfolioIdCard {
     this.front = element.querySelector(".id-card-front");
     this.back = element.querySelector(".id-card-back");
     this.flip = element.querySelector(".id-card-flip");
-    this.photoTrigger = element.querySelector(".id-card-photo-trigger");
     this.returnButton = element.querySelector(".id-card-return");
     this.backHeading = element.querySelector(".id-card-back-heading");
     this.motionButton = element.querySelector(".id-card-motion");
     this.motionLabel = element.querySelector(".id-card-motion-label");
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.lastTrigger = this.flip;
 
     if (!this.front || !this.back || !this.flip || !this.returnButton || !this.motionButton) return;
 
-    [this.flip, this.photoTrigger].filter(Boolean).forEach((button) => {
-      button.addEventListener("click", () => {
-        this.lastTrigger = button;
-        this.setFlipped(true);
+    this.flip.addEventListener("click", () => this.setFlipped(true));
+    this.back.addEventListener("click", (event) => {
+      if (event.target === this.back) this.setFlipped(false);
+    });
+    element.querySelectorAll(".id-card-header, .id-card-footer").forEach((surface) => {
+      surface.addEventListener("click", (event) => {
+        if (event.target.closest("button, a")) return;
+        this.setFlipped(!element.classList.contains("is-flipped"));
       });
     });
     this.returnButton.addEventListener("click", () => this.setFlipped(false));
@@ -36,12 +38,13 @@ class PortfolioIdCard {
 
   setFlipped(flipped, moveFocus = true) {
     this.element.classList.toggle("is-flipped", flipped);
+    this.flip.setAttribute("aria-expanded", String(flipped));
     this.front.inert = flipped;
     this.back.inert = !flipped;
     this.front.setAttribute("aria-hidden", String(flipped));
     this.back.setAttribute("aria-hidden", String(!flipped));
     if (moveFocus) {
-      (flipped ? (this.backHeading || this.returnButton) : this.lastTrigger).focus({ preventScroll: true });
+      (flipped ? (this.backHeading || this.returnButton) : this.flip).focus({ preventScroll: true });
     }
   }
 
