@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#080e1c" />
     <title>Kent Carbonell — Software Developer</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="portfolio-id-card.css" />
   </head>
   <body>
     <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,91 +51,79 @@
               <a class="button button-secondary" href="#contact">Get in touch <svg class="icon"><use href="#icon-up"/></svg></a>
             </div>
           </div>
-          <figure class="hero-visual profile-card">
-            <svg class="profile-trace" viewBox="0 0 500 440" preserveAspectRatio="none" aria-hidden="true">
-              <rect x="1" y="1" width="498" height="438" rx="17" pathLength="100"/>
-            </svg>
-            <div class="profile-header">
-              <span class="profile-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
-              <b>PORTFOLIO ID</b><span class="profile-edition">PROFILE / 01</span>
+          <figure class="portfolio-id-card" data-portfolio-id-card aria-label="Kent Carbonell portfolio ID">
+            <div class="id-card-header">
+              <span class="id-card-emblem" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <b>PORTFOLIO ID</b>
+              <span class="id-card-availability"><i aria-hidden="true"></i> AVAILABLE FOR WORK</span>
+              <span class="id-card-edition">PROFILE / 01</span>
             </div>
-            <div class="profile-flip-scene">
-              <div class="profile-flipper">
-            <div class="portrait-stage profile-front">
-              <div class="portrait-frame">
-                <img src="assets/kent-carbonell-portrait.webp" alt="Portrait of Kent Carbonell" width="900" height="1200" fetchpriority="high" />
-                <div class="portrait-loader" aria-hidden="true" hidden>
-                  <div class="loader-window">
-                    <div class="loader-heading"><span class="loader-dot"></span> PROFILE BOOT</div>
-                    <div class="loader-code">
-                      <span><i>01</i> init(profile)</span>
-                      <span><i>02</i> load(portrait)</span>
-                      <span><i>03</i> render(ID)</span>
+            <div class="id-card-scene">
+              <div class="id-card-turn">
+                <div class="id-card-front">
+                  <div class="id-card-showcase">
+                    <div class="id-card-portrait">
+                      <img src="assets/kent-carbonell-studio.webp" alt="Portrait of Kent Carbonell" width="900" height="1200" fetchpriority="high" />
+                      <span class="id-card-portrait-loader" aria-hidden="true" hidden><span>init(profile)</span><span>load(portrait)</span><i></i></span>
+                      <button class="id-card-photo-trigger" type="button" aria-label="Flip ID card to view portfolio details" aria-controls="portfolio-id-details"></button>
                     </div>
-                    <div class="loader-progress"><i></i></div>
+                    <div class="id-card-art" aria-hidden="true">
+                      <div class="id-card-orbit">
+                        <svg viewBox="0 0 200 200" fill="none">
+                          <circle cx="100" cy="100" r="86"/>
+                          <circle cx="100" cy="100" r="75" stroke-dasharray="2 5"/>
+                          <circle cx="100" cy="100" r="61" opacity=".45"/>
+                          <g class="id-card-orbit-motion">
+                            <ellipse cx="100" cy="100" rx="93" ry="38" transform="rotate(-32 100 100)"/>
+                            <circle cx="174" cy="51" r="3" class="id-card-orbit-point"/>
+                          </g>
+                        </svg>
+                        <span>KC<i>.</i></span>
+                      </div>
+                      <span class="id-card-specialty">WEB / FULL-STACK</span>
+                    </div>
                   </div>
+                  <button class="id-card-flip" type="button" aria-controls="portfolio-id-details"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg> Flip ID to view details</button>
                 </div>
-                <span class="portrait-fallback" aria-hidden="true">KC<span>.</span></span>
-                <span class="portrait-scan" aria-hidden="true"></span>
-              </div>
-              <div class="profile-art" aria-hidden="true">
-                <svg class="profile-orbits" viewBox="0 0 180 180" fill="none">
-                  <circle cx="90" cy="90" r="76"/>
-                  <circle cx="90" cy="90" r="63" stroke-dasharray="2 5"/>
-                  <g class="orbit-motion">
-                    <ellipse cx="90" cy="90" rx="81" ry="39" transform="rotate(-38 90 90)"/>
-                    <circle class="orbit-point" cx="153" cy="40" r="3"/>
-                  </g>
-                </svg>
-                <span class="profile-monogram">KC<span>.</span></span>
-                <span class="profile-specialty">WEB / FULL-STACK</span>
-              </div>
-              <button class="profile-flip-trigger" type="button" aria-label="Flip ID card to view contact details" aria-controls="profile-details">
-                <span class="flip-hint" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg> Flip ID to view details</span>
-              </button>
-            </div>
-              <div class="profile-back" id="profile-details">
-                <div class="contact-engraving" aria-hidden="true">
-                  <svg viewBox="0 0 120 120" fill="none">
-                    <circle cx="60" cy="60" r="53" stroke-dasharray="1 3"/>
-                    <circle cx="60" cy="60" r="46"/>
-                    <g>
-                      <ellipse cx="60" cy="60" rx="41" ry="19"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(15 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(30 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(45 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(60 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(75 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(90 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(105 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(120 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(135 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(150 60 60)"/>
-                      <ellipse cx="60" cy="60" rx="41" ry="19" transform="rotate(165 60 60)"/>
-                    </g>
-                  </svg>
-                  <span>KC</span>
+                <div class="id-card-back" id="portfolio-id-details">
+                  <div class="id-card-back-heading" tabindex="-1"><span>PORTFOLIO / DETAILS</span><strong>Explore my work</strong></div>
+                  <div class="id-card-stack">
+                    <h3>Technical stack</h3>
+                    <ul>
+                      <li><img src="assets/skills/typescript.svg" alt="" width="18" height="18" />TypeScript</li>
+                      <li><img src="assets/skills/react.svg" alt="" width="18" height="18" />React 19</li>
+                      <li><img src="assets/skills/nodejs.svg" alt="" width="18" height="18" />Node.js</li>
+                      <li><img src="assets/skills/fastapi.svg" alt="" width="18" height="18" />FastAPI</li>
+                    </ul>
+                  </div>
+                  <div class="id-card-projects">
+                    <h3>Selected projects</h3>
+                    <a href="#project-arisa">Arisa AI <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+                    <a href="#project-amaya">Amaya Drinks &amp; Bites <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a>
+                  </div>
+                  <div class="id-card-actions">
+                    <a href="mailto:fushitowa@gmail.com"><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg> Email me</a>
+                    <a href="mailto:fushitowa@gmail.com?subject=Meeting%20request"><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg> Request a meeting</a>
+                  </div>
+                  <details class="id-card-contact">
+                    <summary>Contact &amp; education</summary>
+                    <dl>
+                      <div><dt>Email</dt><dd><a href="mailto:fushitowa@gmail.com">fushitowa@gmail.com</a></dd></div>
+                      <div><dt>Location</dt><dd>Valencia, Maramag, Bukidnon</dd></div>
+                      <div><dt>Education</dt><dd>ACLC College of Bukidnon - 3rd year</dd></div>
+                      <div><dt>Phone</dt><dd><a href="tel:09751718649">09751718649</a></dd></div>
+                      <div><dt>GitHub</dt><dd><a href="https://github.com/fushitowa" target="_blank" rel="noreferrer">fushitowa</a></dd></div>
+                    </dl>
+                  </details>
+                  <button class="id-card-return" type="button"><svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg> Show photo</button>
                 </div>
-                <div class="back-heading"><span class="back-kicker"><i></i> PORTFOLIO / CONTACT</span><strong>Kent Carbonell</strong><span class="back-role">Software Developer</span></div>
-                <dl class="profile-details-list">
-                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-mail"/></svg>Email</dt><dd><a href="mailto:fushitowa@gmail.com">fushitowa@gmail.com</a></dd></div>
-                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>Location</dt><dd>Valencia, Maramag, Bukidnon</dd></div>
-                  <div class="contact-wide"><dt><svg class="icon" aria-hidden="true"><use href="#icon-education"/></svg>Education</dt><dd>ACLC College of Bukidnon - 3rd year</dd></div>
-                  <div><dt><svg class="icon" aria-hidden="true"><use href="#icon-phone"/></svg>Phone</dt><dd><a href="tel:09751718649">09751718649</a></dd></div>
-                  <div><dt><img src="assets/skills/github.svg" alt="" />GitHub</dt><dd><a href="https://github.com/fushitowa" target="_blank" rel="noreferrer">fushitowa <svg class="icon" aria-hidden="true"><use href="#icon-up"/></svg></a></dd></div>
-                </dl>
-                <div class="back-footer">
-                  <button class="profile-flip-return" type="button">Show photo <svg class="icon" aria-hidden="true"><use href="#icon-layers"/></svg></button>
-                  <span aria-hidden="true">KC / 01</span>
-                </div>
-              </div>
               </div>
             </div>
-            <figcaption class="profile-caption">
+            <figcaption class="id-card-footer">
               <div><strong>Kent Carbonell</strong><span>Software Developer</span></div>
-              <div class="profile-controls">
-                <span class="profile-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <button class="profile-motion" type="button"><span class="motion-symbol" aria-hidden="true"></span><span class="motion-label">Pause motion</span></button>
+              <div class="id-card-controls">
+                <span class="id-card-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <button class="id-card-motion" type="button" aria-pressed="false"><span class="id-card-motion-icon" aria-hidden="true"></span><span class="id-card-motion-label">Pause motion</span></button>
               </div>
             </figcaption>
           </figure>
@@ -152,7 +141,7 @@
             <div><p class="eyebrow"><span class="section-index">01</span> PORTFOLIO</p><h2 id="work-title">Selected work<span class="accent">.</span></h2></div>
             <p>Practical products built around real needs, from customer experiences to operational tools.</p>
           </div>
-          <article class="featured project arisa-featured reveal">
+          <article class="featured project arisa-featured reveal" id="project-arisa">
             <div class="arisa-art">
               <div class="arisa-art-grid" aria-hidden="true"></div>
               <img src="assets/arisa-ai.webp" alt="Arisa AI character and project logo" width="640" height="640" loading="lazy" />
@@ -165,7 +154,7 @@
               <ul class="tags" aria-label="Technologies used"><li>React</li><li>Electron</li><li>FastAPI</li><li>SQLite</li><li>Groq</li></ul>
             </div>
           </article>
-          <article class="featured project reveal">
+          <article class="featured project reveal" id="project-amaya">
             <a class="featured-image" href="https://amaya-customer.vercel.app/about" target="_blank" rel="noreferrer" aria-label="Open the live Amaya customer app in a new tab">
               <div class="browser-frame">
                 <div class="browser-bar" aria-hidden="true"><span class="browser-dots"><i></i><i></i><i></i></span><span>Amaya Drinks &amp; Bites</span></div>
@@ -288,5 +277,6 @@
       <a class="inline-link" href="#home">Back to top <span aria-hidden="true">↑</span></a>
     </div></footer>
     <script src="script.js"></script>
+    <script src="portfolio-id-card.js"></script>
   </body>
 </html>
