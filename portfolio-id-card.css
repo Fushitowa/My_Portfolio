@@ -284,6 +284,9 @@
   padding: 14px 16px;
   border-top: 1px solid var(--card-line);
 }
+.portfolio-id-card.is-ready .id-card-back { cursor: pointer; }
+.id-card-back-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.id-card-back-top .id-card-return { min-height: 44px; padding: 0 13px; font-size: 12px; }
 .id-card-back-heading { display: grid; gap: 3px; }
 .id-card-back-heading span, .id-card-back h3 {
   color: var(--card-muted);
@@ -310,7 +313,7 @@
 .id-card-projects a { font-size: 14px; }
 .id-card-projects .icon { display: inline-block; width: 13px; height: 13px; vertical-align: middle; }
 .id-card-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-.id-card-actions a, .id-card-actions .id-card-return { min-height: 32px; padding: 0 8px; border-radius: 8px; font-size: 11px; }
+.id-card-actions a { min-height: 32px; padding: 0 8px; border-radius: 8px; font-size: 11px; }
 .id-card-contact dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

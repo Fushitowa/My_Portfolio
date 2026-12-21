@@ -14,7 +14,9 @@ class PortfolioIdCard {
 
     this.flip.addEventListener("click", () => this.setFlipped(true));
     this.back.addEventListener("click", (event) => {
-      if (event.target === this.back) this.setFlipped(false);
+      if (event.target.closest("a, button, input, select, textarea, summary")) return;
+      if (window.getSelection()?.isCollapsed === false) return;
+      this.setFlipped(false);
     });
     element.querySelectorAll(".id-card-header, .id-card-footer").forEach((surface) => {
       surface.addEventListener("click", (event) => {
