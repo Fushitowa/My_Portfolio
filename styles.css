@@ -151,6 +151,21 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
 .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(36px, 8vw, 120px); }
 .about-copy > p { margin-bottom: 15px; }
 .about-copy .about-lead { color: var(--text); font-size: 22px; font-weight: 600; line-height: 1.45; letter-spacing: -.035em; }
+.about-intro h2 { max-width: 560px; }
+.about-purpose { margin-top: 12px; color: var(--muted); font-size: clamp(17px, 2vw, 24px); line-height: 1.4; }
+.about-path { display: block; width: min(100%, 320px); margin-top: 25px; stroke: #75b4ff; stroke-width: 1.5; }
+.about-path-base { opacity: .22; }
+.about-path-line { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.about-intro.reveal-ready:not(.is-visible) .about-path-line { stroke-dashoffset: 1; }
+.about-intro.is-visible .about-path-line { animation: draw-about-path 1.4s .15s ease-out both; }
+@keyframes draw-about-path { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.about-copy .about-goal { padding: 12px 0 12px 16px; border-left: 2px solid var(--blue); color: var(--text); font-weight: 600; }
+.about-copy.is-visible > p { animation: about-paragraph-in .6s ease-out both; }
+.about-copy.is-visible > p:nth-child(2) { animation-delay: .08s; }
+.about-copy.is-visible > p:nth-child(3) { animation-delay: .16s; }
+.about-copy.is-visible > p:nth-child(4) { animation-delay: .24s; }
+.about-copy.is-visible > p:nth-child(5) { animation-delay: .32s; }
+@keyframes about-paragraph-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .toolkit { margin-top: 25px; padding-top: 22px; border-top: 1px solid var(--line); }
 .toolkit .tags { margin-top: 11px; }
 .toolkit-link { margin-top: 15px; }
@@ -233,6 +248,7 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
   .button { padding-inline: 13px; gap: 8px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .about-intro .about-path-line, .about-copy.is-visible > p { animation: none; stroke-dashoffset: 0; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .intro { display: none; }
   .skill-card::before, .skill-card .skill-list li { animation: none !important; }
