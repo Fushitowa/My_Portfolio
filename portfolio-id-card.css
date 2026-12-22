@@ -71,12 +71,6 @@
   box-shadow: 0 0 8px rgb(127 226 179 / 55%);
 }
 
-.id-card-edition {
-  color: var(--card-muted);
-  font: 500 10px/1.2 var(--mono);
-  letter-spacing: .09em;
-  white-space: nowrap;
-}
 
 .id-card-scene { perspective: 1100px; }
 .id-card-turn { position: relative; }
@@ -357,7 +351,6 @@
   .id-card-emblem { width: 27px; height: 27px; border-radius: 7px; }
   .id-card-emblem .icon { width: 16px; height: 16px; }
   .id-card-availability { gap: 4px; padding: 5px 6px; font-size: 8px; }
-  .id-card-edition { font-size: 8px; letter-spacing: .02em; }
   .id-card-footer { padding: 12px; gap: 6px; }
   .id-card-footer strong { font-size: 16px; }
   .id-card-controls { gap: 6px; }
@@ -368,9 +361,8 @@
 
 @container portfolio-id-card (max-width: 340px) {
   .id-card-contact dl > div:nth-child(-n + 2) { grid-column: 1 / -1; }
-  .id-card-header { display: grid; grid-template-columns: auto 1fr auto; }
+  .id-card-header { display: grid; grid-template-columns: auto 1fr; }
   .id-card-availability { grid-column: 1 / -1; justify-self: start; margin-left: 0; font-size: 10px; }
-  .id-card-edition { font-size: 9px; }
 }
 
 @media (max-width: 700px) {
