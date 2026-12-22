@@ -44,8 +44,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgb(8 14 28 / 94%); border-bottom: 1px solid var(--line); backdrop-filter: blur(16px); }
 .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; }
-.brand-mark { display: grid; place-content: center; grid-auto-flow: column; width: 42px; height: 42px; border: 1px solid #3d608f; border-radius: 11px; background: linear-gradient(145deg, #182c49, #101b30); color: #e9f3ff; font-size: 18px; font-weight: 750; letter-spacing: -.09em; }
-.brand-mark span { color: var(--blue); }
+.brand-mark { display: block; flex: 0 0 auto; width: 42px; height: 42px; overflow: hidden; border: 1px solid #527aa6; border-radius: 11px; background: radial-gradient(ellipse at 50% 25%, #51677c, #24394e 60%, #17283b); }
+.brand-mark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .brand-name { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -.035em; }
 .brand-name small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: 0; }
 .nav-links { display: flex; align-items: center; gap: 32px; }
