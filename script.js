@@ -40,6 +40,28 @@ if (menuToggle && navLinks) {
 }
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const aboutSection = document.querySelector(".about-section");
+if (aboutSection && "IntersectionObserver" in window && !reducedMotion.matches) {
+  const intro = aboutSection.querySelector(".about-intro");
+  const paragraphs = [...aboutSection.querySelectorAll(".about-copy > p")];
+  const revealAbout = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.12 });
+  const animateCircuit = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => entry.target.classList.toggle("is-in-view", entry.isIntersecting));
+  }, { threshold: 0.15 });
+
+  document.documentElement.classList.add("about-motion-ready");
+  if (intro) {
+    revealAbout.observe(intro);
+    animateCircuit.observe(intro);
+  }
+  paragraphs.forEach((paragraph) => revealAbout.observe(paragraph));
+}
 if ("IntersectionObserver" in window && !reducedMotion.matches) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
