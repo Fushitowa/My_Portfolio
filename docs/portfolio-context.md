@@ -76,6 +76,14 @@ Treat this list as the skills Kent chose to present. Do not infer proficiency le
 - When offering next steps, explain the visitor benefit and give a manageable priority order instead of a generic redesign checklist.
 - Ask Kent for missing facts or URLs rather than filling gaps with assumptions.
 
+## Verification Requirements
+
+Before changing the portfolio, read the relevant source files, understand the existing project structure, and check whether the requested behavior already exists. Protect current functionality, responsive layouts, and accessibility; keep edits focused on the requested work.
+
+After implementation, verify the changed behavior and relevant links, buttons, navigation, and interactions. Check browser console and terminal output, and check desktop and mobile layouts when applicable. Run available tests, builds, and validation commands when appropriate.
+
+In the completion report, list every modified file, summarize the implementation, and state which checks were run and whether they passed or failed. Clearly identify anything untested, blocked, or still needing manual verification. Never claim functionality works or tests passed without actually checking; disclose errors and incomplete work.
+
 ## Possible next improvements to evaluate
 
 These are ideas for a future review, not claims about work already completed:
