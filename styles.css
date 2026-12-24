@@ -91,7 +91,8 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
 .arisa-featured { margin-bottom: 22px; }
 .arisa-art { position: relative; isolation: isolate; display: grid; min-height: 360px; place-items: center; overflow: hidden; padding: 30px 24px 48px; background: radial-gradient(ellipse at 50% 45%, #352551, #17223c 58%, #12233c); }
 .arisa-art-grid { position: absolute; z-index: -1; inset: 0; background-image: linear-gradient(rgb(155 173 230 / 9%) 1px, transparent 1px), linear-gradient(90deg, rgb(155 173 230 / 9%) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(ellipse, #000, transparent 78%); }
-.arisa-art img { display: block; width: min(58%, 270px); height: auto; border: 1px solid #65528a; border-radius: 16px; box-shadow: 0 20px 48px rgb(0 0 0 / 35%), 0 0 34px rgb(137 85 225 / 18%); }
+.arisa-art img { display: block; width: min(58%, 270px); height: auto; border: 1px solid #65528a; border-radius: 16px; box-shadow: 0 20px 48px rgb(0 0 0 / 35%), 0 0 34px rgb(137 85 225 / 18%); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
+.arisa-art:hover img { transform: translateY(-5px); border-color: #8a70b6; box-shadow: 0 30px 65px rgb(0 0 0 / 38%), 0 0 38px rgb(137 85 225 / 26%); }
 .arisa-art-label { position: absolute; bottom: 16px; color: #b6b7d8; font: 10px var(--mono); letter-spacing: .08em; }
 .featured-image { display: grid; place-items: center; min-height: 360px; padding: 30px; overflow: hidden; background: radial-gradient(ellipse at 40% 35%, #263f62, #12233c 65%); }
 .amaya-featured-image { position: relative; isolation: isolate; background: radial-gradient(ellipse at 50% 48%, #3b342f 0, #25334a 38%, #14243b 72%, #12233c 100%); }
@@ -108,9 +109,9 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
 .featured-image:hover .browser-frame { transform: translateY(-4px); }
 .todo-featured { margin-top: 22px; }
 .todo-featured-image { background: radial-gradient(ellipse at 40% 35%, #20484e, #12233c 70%); }
-.todo-logo-frame { width: min(100%, 470px); overflow: hidden; border: 1px solid #547887; border-radius: 13px; box-shadow: 0 14px 35px rgb(0 0 0 / 24%); transition: transform .25s ease; }
+.todo-logo-frame { width: min(100%, 470px); overflow: hidden; border: 1px solid #547887; border-radius: 13px; box-shadow: 0 14px 35px rgb(0 0 0 / 24%); transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease; }
 .todo-logo-frame img { display: block; width: 100%; height: auto; }
-.todo-featured-image:hover .todo-logo-frame { transform: translateY(-4px); }
+.todo-featured-image:hover .todo-logo-frame, .todo-featured-image:focus-visible .todo-logo-frame { transform: translateY(-5px); border-color: #82a8c2; box-shadow: 0 25px 58px rgb(0 0 0 / 34%), 0 0 30px rgb(91 156 193 / 15%); }
 .browser-bar { position: relative; display: flex; align-items: center; justify-content: center; height: 30px; border-bottom: 1px solid #344963; color: #afc0d7; font: 9px var(--mono); }
 .browser-dots { position: absolute; left: 12px; }
 .browser-frame img { display: block; width: 100%; height: auto; }
@@ -341,7 +342,8 @@ h2 { font-size: clamp(36px, 4.3vw, 62px); line-height: 1.1; font-weight: 700; le
   .button { padding-inline: 13px; gap: 8px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .amaya-featured-image::before, .amaya-featured-image::after, .amaya-brand-frame { transition: none; }
+  .amaya-featured-image::before, .amaya-featured-image::after, .amaya-brand-frame, .arisa-art img, .todo-logo-frame { transition: none; }
+  .arisa-art:hover img, .todo-featured-image:hover .todo-logo-frame, .todo-featured-image:focus-visible .todo-logo-frame, .amaya-featured-image:hover .amaya-brand-frame, .amaya-featured-image:focus-visible .amaya-brand-frame { transform: none; }
   .about-motion-ready .about-word, .about-motion-ready .about-copy > p { opacity: 1; transform: none; transition: none; }
   .about-intro .about-path-pulse, .about-intro .about-node { animation: none !important; }
   .about-intro.is-visible .accent { animation: none; }
